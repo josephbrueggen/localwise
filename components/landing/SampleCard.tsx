@@ -1,4 +1,4 @@
-/* The sample "Local competition scan" card (Paper: Option E). Made-up shop. */
+/* The sample "Local competition scan" card (design: Option E). Made-up shop. */
 
 const findings = [
   {

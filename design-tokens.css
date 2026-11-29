@@ -1,13 +1,12 @@
 /*
  * Localwise design tokens
  *
- * Mirror of the tokens in the Paper file "Localwise design system"
- * (https://app.paper.design/file/01M7E2PCQPYS32XJ5RVS2Q5RJ1).
- * Names match Paper exactly. When one side changes, update the other
+ * Mirror of the tokens in the "Localwise design system" design file.
+ * Names match the design file exactly. When one side changes, update the other
  * (see "Design sync" in CLAUDE.md).
  *
  * The shadow and border-width tokens at the bottom are code-only:
- * Paper has no native token type for them.
+ * the design file has no native token type for them.
  *
  * --font-body changed from the Inter placeholder to Atkinson Hyperlegible Next
  * in the homepage build (Impeccable check, 2026-11-15).
@@ -142,7 +141,7 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1440px;
 
-  /* Code-only (no native Paper token type) */
+  /* Code-only (no native design-file token type) */
   --border-width: 1px;
   --border-width-strong: 2px;
   --shadow-card: 0 20px 48px rgba(20, 33, 61, 0.08);

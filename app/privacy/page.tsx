@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter, TopBar } from "@/components/landing/Chrome";
 
-/* Privacy and contact page (Paper: "Localwise landing page" > Privacy and contact). */
+/* Privacy and contact page (design: "Localwise landing page" > Privacy and contact). */
 
 export const metadata: Metadata = {
   title: "Privacy and contact · Localwise",

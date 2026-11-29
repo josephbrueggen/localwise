@@ -3,8 +3,8 @@ import { ImageResponse } from "next/og";
 /*
  * Link-preview image (1200×630) shown when someone shares the site link.
  * Generated once at build time. Colors are the design tokens' values
- * (ImageResponse can't read CSS variables). Mirrors the Paper frame
- * "Link preview (1200×630)" in the "Localwise landing page" file.
+ * (ImageResponse can't read CSS variables). Mirrors the design frame
+ * "Link preview (1200×630)" in the "Localwise landing page" design file.
  */
 
 export const dynamic = "force-static";

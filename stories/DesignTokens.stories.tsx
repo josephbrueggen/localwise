@@ -81,7 +81,7 @@ function TokensPage() {
         Localwise design tokens
       </h1>
       <p style={{ color: "var(--color-muted)", margin: "0 0 32px" }}>
-        From design-tokens.css, the same names and values as the Paper file &ldquo;Localwise design system&rdquo;.
+        From design-tokens.css, the same names and values as the design file &ldquo;Localwise design system&rdquo;.
         Use them in code as <code style={mono}>var(--name)</code>.
       </p>
       {groups.map((g) => (

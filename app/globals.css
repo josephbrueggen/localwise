@@ -1,10 +1,10 @@
 /*
  * Homepage styles. Values come from design-tokens.css; the few raw
- * numbers left are one-off layout measurements from Paper "Homepage v3".
+ * numbers left are one-off layout measurements from the "Homepage v3" design.
  */
 
 /* Point the font tokens at the self-hosted files next/font loads.
-   The token names and first-choice families stay the same as Paper. */
+   The token names and first-choice families stay the same as the design file. */
 :root {
   --font-heading: var(--font-loaded-heading), "Space Grotesk", system-ui, sans-serif;
   --font-body: var(--font-loaded-body), "Atkinson Hyperlegible Next", system-ui, sans-serif;
@@ -1065,7 +1065,7 @@ svg {
   }
 }
 
-/* Tablet: 768px to 1199px. Mirrors Paper "Homepage v3 - tablet (768)". */
+/* Tablet: 768px to 1199px. Mirrors the "Homepage v3 - tablet (768)" design. */
 @media (max-width: 1199px) {
   :root {
     --gutter: 40px;

@@ -4,7 +4,7 @@ import SampleCard from "@/components/landing/SampleCard";
 import RotatingWord from "@/components/landing/RotatingWord";
 import WaitlistForm from "@/components/landing/WaitlistForm";
 
-/* Landing page (Paper: "Localwise landing page" > Landing page). */
+/* Landing page (design: "Localwise landing page" > Landing page). */
 
 const points = [
   {

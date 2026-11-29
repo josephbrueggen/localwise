@@ -1,4 +1,4 @@
-/* Decorative SVGs from Paper "Homepage v3". All are aria-hidden. */
+/* Decorative SVGs from the "Homepage v3" design. All are aria-hidden. */
 
 export function HeroMap() {
   const blocks: [number, number, number, number][] = [];
