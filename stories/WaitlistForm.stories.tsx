@@ -49,8 +49,8 @@ const meta = {
   parameters: { layout: "fullscreen" },
   decorators: [
     (Story) => (
-      <div className="lp-hero on-navy" style={{ padding: "var(--space-12)" }}>
-        <div className="lp-pitch" style={{ maxWidth: 560 }}>
+      <div className="lp-hero" style={{ padding: "var(--space-12)", textAlign: "center" }}>
+        <div style={{ display: "flex", justifyContent: "center" }}>
           <Story />
         </div>
       </div>

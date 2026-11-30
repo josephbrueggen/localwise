@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { SiteFooter, TopBar } from "@/components/landing/Chrome";
+import { SiteFooter, SiteHeader } from "@/components/landing/Chrome";
 
-/* Privacy and contact page (design: "Localwise landing page" > Privacy and contact). */
+/* Privacy and contact page (Figma "LocalWise": desktop 56:48, tablet 56:230, phone 56:352). */
 
 export const metadata: Metadata = {
   title: "Privacy and contact · Localwise",
@@ -40,11 +40,9 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <>
-      <header className="lp-header-solid on-navy">
-        <TopBar />
-      </header>
-      <main id="main">
+    <div className="pc-page">
+      <SiteHeader />
+      <main id="main" className="pc-main">
         <div className="pc-intro">
           <div className="lp-container">
             <h1 className="pc-title">Privacy and contact</h1>
@@ -85,6 +83,6 @@ export default function PrivacyPage() {
         </div>
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

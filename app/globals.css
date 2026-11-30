@@ -6,8 +6,9 @@
 /* Point the font tokens at the self-hosted files next/font loads.
    The token names and first-choice families stay the same as the design file. */
 :root {
-  --font-heading: var(--font-loaded-heading), "Space Grotesk", system-ui, sans-serif;
-  --font-body: var(--font-loaded-body), "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-heading: var(--font-loaded-heading), "Young Serif", Georgia, serif;
+  --font-body: var(--font-loaded-body), "Karla", system-ui, sans-serif;
+  --font-brand: var(--font-loaded-body), "Karla", system-ui, sans-serif;
   --gutter: 144px;
 }
 
@@ -138,7 +139,7 @@ svg {
 .section-title {
   font-family: var(--font-heading);
   font-size: var(--text-h2);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: 50px;
   letter-spacing: var(--tracking-snug);
   color: var(--color-navy);
@@ -256,7 +257,7 @@ svg {
   color: var(--color-surface);
   font-family: var(--font-heading);
   font-size: 21px;
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: 26px;
 }
 
@@ -387,9 +388,9 @@ svg {
   color: var(--color-surface);
   font-family: var(--font-heading);
   font-size: var(--text-h1);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: 64px;
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: var(--tracking-snug);
 }
 
 .hero-lead {
@@ -507,7 +508,7 @@ svg {
   color: var(--color-navy);
   font-family: var(--font-heading);
   font-size: 21px;
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: 26px;
 }
 
@@ -535,7 +536,7 @@ svg {
   color: var(--color-accent-hover);
   font-family: var(--font-heading);
   font-size: var(--text-small);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: 18px;
   font-variant-numeric: tabular-nums;
 }
@@ -632,7 +633,7 @@ svg {
   color: var(--color-navy);
   font-family: var(--font-heading);
   font-size: var(--text-h6);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--leading-body);
 }
 
@@ -723,7 +724,7 @@ svg {
   color: var(--color-navy);
   font-family: var(--font-heading);
   font-size: var(--text-h5);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: 28px;
 }
 
@@ -803,7 +804,7 @@ svg {
   color: var(--color-navy);
   font-family: var(--font-heading);
   font-size: var(--text-h5);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: 28px;
 }
 
@@ -862,7 +863,7 @@ svg {
   color: var(--color-navy);
   font-family: var(--font-heading);
   font-size: var(--text-h6);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--leading-body);
 }
 
@@ -894,7 +895,7 @@ svg {
   color: var(--color-muted);
   font-family: var(--font-heading);
   font-size: var(--text-lead);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: 22px;
 }
 
@@ -955,7 +956,7 @@ svg {
   color: var(--color-surface);
   font-family: var(--font-heading);
   font-size: var(--text-lead-lg);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--leading-body);
 }
 

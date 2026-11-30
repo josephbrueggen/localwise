@@ -1,15 +1,15 @@
 /*
  * Localwise design tokens
  *
- * Mirror of the tokens in the "Localwise design system" design file.
- * Names match the design file exactly. When one side changes, update the other
- * (see "Design sync" in CLAUDE.md).
+ * Design source: the Figma file "LocalWise". Its variables mirror these
+ * tokens with the same names. When one side changes, update the other.
  *
- * The shadow and border-width tokens at the bottom are code-only:
+ * The shadow, border-width and motion tokens at the bottom are code-only:
  * the design file has no native token type for them.
  *
- * --font-body changed from the Inter placeholder to Atkinson Hyperlegible Next
- * in the homepage build (Impeccable check, 2026-11-15).
+ * Fonts: the person chose font option 3 in Figma on Nov 29 (2026):
+ * Young Serif for headings, Karla for body text. The logo wordmark uses
+ * --font-brand (Karla ExtraBold, lowercase), option 4, chosen the same day.
  */
 
 :root {
@@ -20,7 +20,7 @@
   --color-divider: #EEF2F8;
   --color-border: #DCE3F0;
   --color-border-strong: #C5D4F3;
-  --color-placeholder: #8A96AD;
+  --color-placeholder: #4B5A75;
   --color-muted: #4B5A75;
   --color-body: #22314F;
 
@@ -56,14 +56,17 @@
   --color-danger-border: #E8B4B4;
 
   /* Type */
-  --font-heading: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-heading: "Young Serif", Georgia, serif; /* one weight: 400 */
+  --font-body: "Karla", system-ui, sans-serif;
+  --font-brand: "Karla", system-ui, sans-serif; /* logo wordmark only */
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+  --font-weight-brand: 800; /* wordmark: Karla ExtraBold */
 
+  --text-micro: 12px;
   --text-caption: 13px;
   --text-small: 14px;
   --text-ui: 15px;
@@ -77,14 +80,19 @@
   --text-h3: 34px;
   --text-h2: 44px;
   --text-h1: 60px;
-  --text-display: 66px;
+  --text-display: 76px;
+  --text-insight: 28px; /* report card insight sentence */
 
+  --leading-micro: 16px;
   --leading-caption: 18px;
   --leading-ui: 22px;
   --leading-body: 24px;
   --leading-body-lg: 26px;
   --leading-lead: 29px;
   --leading-lead-lg: 31px;
+  --leading-title: 32px;
+  --leading-display: 80px;
+  --leading-insight: 37px;
   --leading-heading: 1.1;
 
   --tracking-tight: -0.02em;
@@ -92,6 +100,7 @@
   --tracking-wide: 0.06em;
   --tracking-wider: 0.1em;
   --tracking-widest: 0.12em;
+  --tracking-brand: -0.03em; /* wordmark */
 
   /* Spacing */
   --space-1: 4px;
@@ -121,6 +130,7 @@
   --radius-card: 18px;
   --radius-card-lg: 20px;
   --radius-hero: 24px;
+  --radius-card-xl: 28px;
   --radius-full: 999px;
 
   /* Opacity */
@@ -149,6 +159,14 @@
   --shadow-selected: 0 10px 28px rgba(31, 91, 216, 0.12);
   --shadow-bar: 0 -8px 24px rgba(20, 33, 61, 0.06);
   --shadow-hero-card: 0 20px 48px rgba(5, 12, 30, 0.4);
+  --shadow-report: 0 14px 30px rgba(20, 33, 61, 0.12);
+  --shadow-chip: 0 10px 24px rgba(20, 33, 61, 0.12);
+  --shadow-field: 0 10px 30px rgba(20, 33, 61, 0.08);
   --shadow-knob: 0 1px 3px rgba(0, 0, 0, 0.2);
   --focus-ring: 3px solid var(--color-sky);
+
+  /* Motion (code-only): weekly report stack shuffle */
+  --motion-shuffle-delay: 6000ms;
+  --motion-shuffle-duration: 1200ms;
+  --ease-standard: ease-in-out;
 }

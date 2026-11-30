@@ -2,32 +2,36 @@ import { ImageResponse } from "next/og";
 
 /*
  * Link-preview image (1200×630) shown when someone shares the site link.
- * Generated once at build time. Colors are the design tokens' values
- * (ImageResponse can't read CSS variables). Mirrors the design frame
- * "Link preview (1200×630)" in the "Localwise landing page" design file.
+ * Generated once at build time. Matches the redesigned landing page: light
+ * page background, Young Serif headline with the accent word "shop", Karla
+ * text, and the lowercase "localwise" wordmark (logo option 4) with the pin
+ * mark. Colors are the design tokens' values (ImageResponse can't read CSS
+ * variables).
  */
 
 export const dynamic = "force-static";
-export const alt = "Localwise: simple, actionable insights for your local small business.";
+export const alt = "Localwise: Effective, actionable insights for your local shop.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const NAVY = "#14213D"; // --color-navy
-const NAVY_RAISED = "#1B2B4E"; // --color-navy-raised
-const NAVY_HIGHLIGHT = "#26407A"; // --color-navy-highlight
-const NAVY_BORDER = "#3A4E7A"; // --color-navy-border
-const SKY = "#7FA6F5"; // --color-sky
+const PAGE = "#F7F9FC"; // --color-page
+const SURFACE = "#FFFFFF"; // --color-surface
+const NAVY = "#14213D"; // --color-navy (ink)
+const MUTED = "#4B5A75"; // --color-muted
 const ACCENT = "#1F5BD8"; // --color-accent
+const TINT = "#EAF1FF"; // --color-tint
+const SKY = "#7FA6F5"; // --color-sky
 const AMBER = "#F59E0B"; // --color-amber
-const WHITE = "#FFFFFF"; // --color-surface
-const ON_NAVY_STRONG = "#E3EAF8"; // --color-on-navy-strong
+const IDEA_BG = "#FEF6E4"; // --color-idea-bg
+const IDEA_TEXT = "#7A4A00"; // --color-idea-text
+const MAP_BLUE = "#D6E4FF"; // map disc tint (landing illustration)
 
-// Load Space Grotesk Bold from Google Fonts at build time. If that fails,
-// the image still renders with the default font.
-async function loadHeadingFont(): Promise<ArrayBuffer | null> {
+// Load one Google font weight at build time. If that fails, the image still
+// renders with the default font.
+async function loadFont(family: string): Promise<ArrayBuffer | null> {
   try {
     const css = await (
-      await fetch("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap", {
+      await fetch(`https://fonts.googleapis.com/css2?family=${family}&display=swap`, {
         headers: { "User-Agent": "Mozilla/5.0 (compatible; next-og)" },
       })
     ).text();
@@ -41,47 +45,145 @@ async function loadHeadingFont(): Promise<ArrayBuffer | null> {
 }
 
 export default async function OpenGraphImage() {
-  const font = await loadHeadingFont();
-  const heading = font ? "Space Grotesk" : "sans-serif";
+  const [serif, karla400, karla600, karla800] = await Promise.all([
+    loadFont("Young+Serif"),
+    loadFont("Karla:wght@400"),
+    loadFont("Karla:wght@600"),
+    loadFont("Karla:wght@800"),
+  ]);
+  const heading = serif ? "Young Serif" : "serif";
+  const body = karla400 || karla600 || karla800 ? "Karla" : "sans-serif";
 
-  const blocks: [number, number, number, number][] = [];
-  const cols: [number, number][] = [[-20, 270], [300, 300], [630, 250], [910, 310]];
-  const rows: [number, number][] = [[-20, 200], [220, 160], [420, 230]];
-  rows.forEach(([y, h]) => cols.forEach(([x, w]) => blocks.push([x, y, w, h])));
+  const fonts = [
+    ...(serif ? [{ name: "Young Serif", data: serif, weight: 400 as const, style: "normal" as const }] : []),
+    ...(karla400 ? [{ name: "Karla", data: karla400, weight: 400 as const, style: "normal" as const }] : []),
+    ...(karla600 ? [{ name: "Karla", data: karla600, weight: 600 as const, style: "normal" as const }] : []),
+    ...(karla800 ? [{ name: "Karla", data: karla800, weight: 800 as const, style: "normal" as const }] : []),
+  ];
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: NAVY }}>
-        <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", top: 0, left: 0, opacity: 0.45 }}>
-          {blocks.map(([x, y, w, h]) => (
-            <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx="10" fill={NAVY_RAISED} />
-          ))}
-          <path d="M0 200 H1200 M0 400 H1200 M285 0 V630 M615 0 V630 M895 0 V630" fill="none" stroke={NAVY_HIGHLIGHT} strokeWidth="2" strokeDasharray="10 12" />
-        </svg>
-        <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "center", gap: 32, padding: "0 80px", width: "100%" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, color: WHITE, fontFamily: heading, fontSize: 34, fontWeight: 700 }}>
-            <svg width="52" height="52" viewBox="0 0 40 40">
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          position: "relative",
+          overflow: "hidden",
+          background: PAGE,
+          fontFamily: body,
+        }}
+      >
+        {/* Map disc, echoing the landing illustration */}
+        <div
+          style={{
+            position: "absolute",
+            right: -170,
+            top: 110,
+            width: 620,
+            height: 620,
+            borderRadius: 310,
+            background: `linear-gradient(180deg, ${MAP_BLUE} 0%, ${TINT} 30%, ${PAGE} 62%)`,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            right: 140,
+            top: 196,
+            width: 150,
+            height: 150,
+            borderRadius: 75,
+            border: `2px dashed ${SKY}`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <div
+            style={{
+              width: 92,
+              height: 92,
+              borderRadius: 46,
+              background: SURFACE,
+              boxShadow: "0 10px 24px rgba(20, 33, 61, 0.12)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <svg width="56" height="56" viewBox="0 0 40 40">
+              <path d="M20 34s-10-8.6-10-16.5a10 10 0 0 1 20 0C30 25.4 20 34 20 34z" fill={ACCENT} />
+              <circle cx="20" cy="17.5" r="3.8" fill={SURFACE} />
+            </svg>
+          </div>
+        </div>
+
+        <div
+          style={{
+            position: "relative",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            gap: 28,
+            padding: "0 80px",
+            width: 860,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <svg width="48" height="48" viewBox="0 0 40 40">
               <circle cx="20" cy="20" r="18" fill="none" stroke={SKY} strokeWidth="2" strokeDasharray="3 4" />
               <path d="M20 30s-7-6-7-11.5a7 7 0 0 1 14 0C27 24 20 30 20 30z" fill={ACCENT} />
-              <circle cx="20" cy="18.5" r="2.6" fill={WHITE} />
+              <circle cx="20" cy="18.5" r="2.6" fill={SURFACE} />
             </svg>
-            Localwise
+            <div style={{ display: "flex", color: NAVY, fontSize: 32, fontWeight: 800, letterSpacing: "-0.03em" }}>
+              localwise
+            </div>
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", maxWidth: 900, color: WHITE, fontFamily: heading, fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.02em" }}>
-            <span>Simple, actionable insights for your local&nbsp;</span>
-            <span style={{ color: SKY }}>small business</span>
-            <span>.</span>
+
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              color: NAVY,
+              fontFamily: heading,
+              fontSize: 66,
+              fontWeight: 400,
+              lineHeight: 1.1,
+              letterSpacing: "-0.01em",
+            }}
+          >
+            <span>Effective, actionable insights for your local&nbsp;</span>
+            <span style={{ color: ACCENT }}>shop.</span>
           </div>
-          <div style={{ display: "flex", alignSelf: "flex-start", alignItems: "center", gap: 12, padding: "12px 20px", border: `1px solid ${NAVY_BORDER}`, borderRadius: 10, color: ON_NAVY_STRONG, fontSize: 26 }}>
-            <div style={{ width: 12, height: 12, borderRadius: 4, background: AMBER }} />
-            Sign up before February 2027 and it&apos;s free for life
+
+          <div style={{ display: "flex", color: MUTED, fontSize: 28, lineHeight: 1.4, maxWidth: 700 }}>
+            You focus on running your business. Localwise brings you the benefits of AI without all the hassle.
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              alignSelf: "flex-start",
+              alignItems: "center",
+              gap: 12,
+              padding: "10px 22px 10px 16px",
+              borderRadius: 999,
+              background: IDEA_BG,
+              color: IDEA_TEXT,
+              fontSize: 20,
+              fontWeight: 600,
+            }}
+          >
+            <div style={{ width: 10, height: 10, borderRadius: 5, background: AMBER }} />
+            Join the waitlist before Feb 10, 2027 and you get Localwise free for life
           </div>
         </div>
       </div>
     ),
     {
       ...size,
-      fonts: font ? [{ name: "Space Grotesk", data: font, weight: 700, style: "normal" }] : undefined,
+      fonts: fonts.length ? fonts : undefined,
     },
   );
 }

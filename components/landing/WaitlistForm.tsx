@@ -114,7 +114,7 @@ export default function WaitlistForm() {
 
   return (
     <form className="lp-form" onSubmit={onSubmit} noValidate>
-      <label htmlFor="lp-email" className="lp-form-label">
+      <label htmlFor="lp-email" className="visually-hidden">
         Your email
       </label>
       <div className="lp-form-row">
