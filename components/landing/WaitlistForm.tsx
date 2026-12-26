@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 /*
  * Waitlist signup. Sends only the email (and a spam-check token) to our own
@@ -27,6 +27,10 @@ declare global {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function WaitlistForm() {
+  // Unique ids, so the form can appear more than once on a page.
+  const uid = useId();
+  const emailId = `${uid}-email`;
+  const noteId = `${uid}-note`;
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
@@ -114,12 +118,12 @@ export default function WaitlistForm() {
 
   return (
     <form className="lp-form" onSubmit={onSubmit} noValidate>
-      <label htmlFor="lp-email" className="visually-hidden">
+      <label htmlFor={emailId} className="visually-hidden">
         Your email
       </label>
       <div className="lp-form-row">
         <input
-          id="lp-email"
+          id={emailId}
           type="email"
           name="email"
           autoComplete="email"
@@ -132,7 +136,7 @@ export default function WaitlistForm() {
             if (status === "error") setStatus("idle");
           }}
           aria-invalid={status === "error"}
-          aria-describedby="lp-form-note"
+          aria-describedby={noteId}
           className="lp-input"
         />
         <button type="submit" className="lp-button" disabled={status === "sending"}>
@@ -141,11 +145,11 @@ export default function WaitlistForm() {
       </div>
       <div ref={widgetRef} className="lp-turnstile" />
       {status === "error" ? (
-        <p id="lp-form-note" className="lp-form-error" role="alert">
+        <p id={noteId} className="lp-form-error" role="alert">
           {message}
         </p>
       ) : (
-        <p id="lp-form-note" className="lp-form-note">
+        <p id={noteId} className="lp-form-note">
           No payment method required. No spammy emails, ever.
         </p>
       )}
