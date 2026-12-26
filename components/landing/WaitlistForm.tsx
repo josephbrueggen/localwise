@@ -24,6 +24,26 @@ declare global {
   }
 }
 
+let turnstileLoading: Promise<void> | null = null;
+
+function loadTurnstile(): Promise<void> {
+  if (window.turnstile) return Promise.resolve();
+  if (!turnstileLoading) {
+    turnstileLoading = new Promise<void>((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => {
+        turnstileLoading = null;
+        reject(new Error("turnstile"));
+      };
+      document.head.appendChild(s);
+    });
+  }
+  return turnstileLoading;
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function WaitlistForm() {
@@ -55,12 +75,9 @@ export default function WaitlistForm() {
         },
       });
     };
-    if (window.turnstile) return render();
-    const s = document.createElement("script");
-    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    s.async = true;
-    s.onload = render;
-    document.head.appendChild(s);
+    // Both forms on the page share one copy of the spam-check script. Adding
+    // the script twice breaks it, and then sign-ups fail the server check.
+    loadTurnstile().then(render).catch(() => {});
   }, []);
 
   async function onSubmit(e: React.FormEvent) {
