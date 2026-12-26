@@ -2,19 +2,13 @@
  * Landing page and Privacy and contact page.
  * Mirrors the Figma file "LocalWise": landing frames 53:2 (desktop, >=1200px),
  * 53:583 (tablet, 768-1199px), 53:762 (phone, <768px); privacy frames 56:48,
- * 56:230, 56:352. Tokens only, except the few one-off illustration tints below
- * (the Figma frames use raw values there, not variables).
+ * 56:230, 56:352. Uses tokens from
+ * design-tokens.css only.
  */
 
 :root {
   --lp-gutter: var(--space-20); /* 80px desktop / 48px tablet / 20px phone */
   --lp-content: 1280px;
-
-  /* One-off illustration tints (raw values in Figma, no variable yet) */
-  --lp-tint-blue: #D6E4FF;
-  --lp-tint-gray: #E7EBF2;
-  --lp-tint-green: #CFF0DC;
-  --lp-tint-amber: #FFE3A3;
 }
 
 /* Keep the footer at the bottom of the window when a page is shorter than
@@ -305,7 +299,7 @@ body {
   container-type: inline-size;
   overflow: clip;
   border-radius: 50%;
-  background: linear-gradient(180deg, var(--lp-tint-blue) 0%, var(--color-tint) 28%, var(--color-page) 50%);
+  background: linear-gradient(180deg, var(--color-pastel-blue) 0%, var(--color-tint) 28%, var(--color-page) 50%);
 }
 
 .ms-disc img {
@@ -358,7 +352,7 @@ body {
   border-radius: var(--radius-full);
   background: var(--color-navy);
   color: var(--color-surface);
-  font-size: 1.591cqw;
+  font-size: 1.591cqw; /* scales with the map, not a token */
   font-weight: var(--font-weight-bold);
   line-height: normal;
   white-space: nowrap;
@@ -390,9 +384,9 @@ body {
   display: block;
 }
 
-.ms-chip-cup .ms-chip-icon { background: var(--lp-tint-blue); }
-.ms-chip-rye .ms-chip-icon { background: var(--lp-tint-gray); }
-.ms-chip-market .ms-chip-icon { background: var(--lp-tint-green); }
+.ms-chip-cup .ms-chip-icon { background: var(--color-pastel-blue); }
+.ms-chip-rye .ms-chip-icon { background: var(--color-pastel-gray); }
+.ms-chip-market .ms-chip-icon { background: var(--color-pastel-green); }
 
 .ms-chip-text {
   display: flex;
@@ -495,9 +489,9 @@ body {
   border-radius: var(--radius-full);
   background: var(--color-tint);
   color: var(--color-accent);
-  font-size: 11px;
+  font-size: var(--text-tiny);
   font-weight: var(--font-weight-bold);
-  line-height: 14px;
+  line-height: var(--leading-tiny);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
 }
@@ -575,9 +569,9 @@ body {
 
 .rs-idea-label {
   color: var(--color-idea-text);
-  font-size: 11px;
+  font-size: var(--text-tiny);
   font-weight: var(--font-weight-bold);
-  line-height: 14px;
+  line-height: var(--leading-tiny);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
 }
@@ -626,9 +620,9 @@ body {
   display: block;
 }
 
-.lp-point-icon-blue { background: var(--lp-tint-blue); }
-.lp-point-icon-green { background: var(--lp-tint-green); }
-.lp-point-icon-amber { background: var(--lp-tint-amber); }
+.lp-point-icon-blue { background: var(--color-pastel-blue); }
+.lp-point-icon-green { background: var(--color-pastel-green); }
+.lp-point-icon-amber { background: var(--color-pastel-amber); }
 
 .lp-point-title {
   padding-top: var(--space-2);
@@ -838,14 +832,14 @@ body {
   }
 
   .lp-title {
-    font-size: 56px;
-    line-height: 62px;
+    font-size: var(--text-display-md);
+    line-height: var(--leading-display-md);
   }
 
   .lp-lead {
     max-width: none;
     font-size: var(--text-lead);
-    line-height: 27px;
+    line-height: var(--leading-lead-sm);
   }
 
   /* Tablet: the card sits in the page flow under the disc's centre, so the
@@ -930,8 +924,8 @@ body {
   .lp-brand {
     gap: 10px;
     min-height: 44px;
-    font-size: 19px;
-    line-height: 22px;
+    font-size: var(--text-h6);
+    line-height: var(--leading-ui);
   }
 
   .lp-brand svg {
@@ -955,8 +949,8 @@ body {
   }
 
   .lp-title {
-    font-size: 40px;
-    line-height: 46px;
+    font-size: var(--text-display-sm);
+    line-height: var(--leading-display-sm);
   }
 
   .lp-lead {
@@ -1043,12 +1037,12 @@ body {
 
   .rs-shop {
     font-size: var(--text-h5);
-    line-height: 28px;
+    line-height: var(--leading-h5);
   }
 
   .rs-text {
-    font-size: 21px;
-    line-height: 31px;
+    font-size: var(--text-insight-sm);
+    line-height: var(--leading-insight-sm);
   }
 
   .rs-source {

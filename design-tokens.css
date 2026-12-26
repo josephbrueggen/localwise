@@ -16,7 +16,6 @@
   /* Neutrals */
   --color-page: #F7F9FC;
   --color-surface: #FFFFFF;
-  --color-gray-badge: #F2F4F8;
   --color-divider: #EEF2F8;
   --color-border: #DCE3F0;
   --color-border-strong: #C5D4F3;
@@ -24,15 +23,8 @@
   --color-muted: #4B5A75;
   --color-body: #22314F;
 
-  /* Navy (ink and dark surfaces) */
+  /* Navy (headings and ink) */
   --color-navy: #14213D;
-  --color-navy-raised: #1B2B4E;
-  --color-navy-active: #22355E;
-  --color-navy-highlight: #26407A;
-  --color-navy-border: #3A4E7A;
-  --color-on-navy: #C9D5EE;
-  --color-on-navy-subtle: #A9B8D6;
-  --color-on-navy-strong: #E3EAF8;
 
   /* Brand blue */
   --color-accent: #1F5BD8;
@@ -43,17 +35,19 @@
 
   /* Amber highlight and "idea" panels */
   --color-amber: #F59E0B;
-  --color-amber-soft: #F2C27A;
   --color-idea-bg: #FEF6E4;
   --color-idea-text: #7A4A00;
-  --color-idea-ink: #3E2A0B;
   --color-idea-body: #5A3F14;
 
+  /* Soft illustration tints (landing map chips, point icons, hero wash) */
+  --color-pastel-blue: #D6E4FF;
+  --color-pastel-gray: #E7EBF2;
+  --color-pastel-green: #CFF0DC;
+  --color-pastel-amber: #FFE3A3;
+
   /* Status */
-  --color-success-bg: #DDF3E6;
   --color-success: #146C3A;
   --color-danger: #A12B2B;
-  --color-danger-border: #E8B4B4;
 
   /* Type */
   --font-heading: "Young Serif", Georgia, serif; /* one weight: 400 */
@@ -66,6 +60,7 @@
   --font-weight-bold: 700;
   --font-weight-brand: 800; /* wordmark: Karla ExtraBold */
 
+  --text-tiny: 11px; /* small kicker labels on report cards */
   --text-micro: 12px;
   --text-caption: 13px;
   --text-small: 14px;
@@ -79,27 +74,32 @@
   --text-h4: 26px;
   --text-h3: 34px;
   --text-h2: 44px;
-  --text-h1: 60px;
+  --text-display-sm: 40px; /* landing headline, phone */
+  --text-display-md: 56px; /* landing headline, tablet */
   --text-display: 76px;
+  --text-insight-sm: 21px; /* insight sentence, phone */
   --text-insight: 28px; /* report card insight sentence */
 
+  --leading-tiny: 14px;
   --leading-micro: 16px;
   --leading-caption: 18px;
   --leading-ui: 22px;
   --leading-body: 24px;
   --leading-body-lg: 26px;
+  --leading-lead-sm: 27px; /* lead text, tablet */
   --leading-lead: 29px;
   --leading-lead-lg: 31px;
+  --leading-h5: 28px;
   --leading-title: 32px;
+  --leading-display-sm: 46px;
+  --leading-display-md: 62px;
   --leading-display: 80px;
+  --leading-insight-sm: 31px;
   --leading-insight: 37px;
   --leading-heading: 1.1;
 
-  --tracking-tight: -0.02em;
   --tracking-snug: -0.01em;
-  --tracking-wide: 0.06em;
   --tracking-wider: 0.1em;
-  --tracking-widest: 0.12em;
   --tracking-brand: -0.03em; /* wordmark */
 
   /* Spacing */
@@ -116,7 +116,6 @@
   --space-14: 56px;
   --space-16: 64px;
   --space-20: 80px;
-  --space-22: 88px;
   --space-24: 96px;
   --space-36: 144px; /* desktop page gutter */
 
@@ -124,48 +123,26 @@
   --radius-bar: 4px;
   --radius-badge: 8px;
   --radius-control: 10px;
-  --radius-button: 12px;
   --radius-tile: 14px;
   --radius-panel: 16px;
-  --radius-card: 18px;
-  --radius-card-lg: 20px;
   --radius-hero: 24px;
   --radius-card-xl: 28px;
   --radius-full: 999px;
 
-  /* Opacity */
-  --opacity-faint: 12%;
-  --opacity-subtle: 25%;
-  --opacity-soft: 45%;
-  --opacity-glass: 90%;
-
   /* Layout */
-  --container-form: 440px;
   --container-prose: 720px;
-  --container-faq: 860px;
-  --container-report: 960px;
-  --container-page: 1200px;
 
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1024px;
-  --breakpoint-xl: 1440px;
+  /* Breakpoints (media queries can't read variables, so these are notes):
+     tablet below 1200px, phone below 768px. */
 
   /* Code-only (no native design-file token type) */
   --border-width: 1px;
-  --border-width-strong: 2px;
-  --shadow-card: 0 20px 48px rgba(20, 33, 61, 0.08);
-  --shadow-sample: 0 20px 48px rgba(20, 33, 61, 0.10);
-  --shadow-selected: 0 10px 28px rgba(31, 91, 216, 0.12);
-  --shadow-bar: 0 -8px 24px rgba(20, 33, 61, 0.06);
-  --shadow-hero-card: 0 20px 48px rgba(5, 12, 30, 0.4);
   --shadow-report: 0 14px 30px rgba(20, 33, 61, 0.12);
   --shadow-chip: 0 10px 24px rgba(20, 33, 61, 0.12);
   --shadow-field: 0 10px 30px rgba(20, 33, 61, 0.08);
-  --shadow-knob: 0 1px 3px rgba(0, 0, 0, 0.2);
   --focus-ring: 3px solid var(--color-sky);
 
-  /* Motion (code-only): weekly report stack shuffle */
+  /* Motion (code-only): report card cross-fade on the landing page */
   --motion-shuffle-delay: 6000ms;
   --motion-shuffle-duration: 1200ms;
   --ease-standard: ease-in-out;
