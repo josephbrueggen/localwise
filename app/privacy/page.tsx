@@ -14,11 +14,11 @@ const CONTACT_EMAIL = "josephbrueggen@gmail.com";
 const sections = [
   {
     title: "What we collect",
-    text: "Before February 2027, only your email address to join the waitlist. No name, no business details, no payment information. After we launch, you'll have the option to provide basic business information to help Localwise send you more useful reports.",
+    text: "Through the end of February 2027, only your email address to join the waitlist. No name, no business details, no payment information. After we launch, you'll have the option to provide basic business information to help Localwise send you more useful reports.",
   },
   {
     title: "How we use your email",
-    text: "To tell you when your waitlist spot opens, and to confirm you signed up before February 2027, so Localwise stays free for you for life. No spam email.",
+    text: "To tell you when your waitlist spot opens, and to confirm you signed up by the end of February 2027, so Localwise stays free for you for life. No spam email.",
   },
   {
     title: "Where your email is kept",
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           <div className="lp-container">
             <h1 className="pc-title">Privacy and contact</h1>
             <p className="pc-lead">
-              Before February 2027 launch, Localwise asks only for your email address to join the waitlist. We use
+              Until the end of February 2027, Localwise asks only for your email address to join the waitlist. We use
               it to tell you when your spot opens. We never sell or share it. You won&apos;t receive any spammy
               emails, ever.
             </p>
